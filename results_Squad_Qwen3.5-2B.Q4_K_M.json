@@ -1,0 +1,14 @@
+{
+    "model_name": "Qwen3.5-2B.Q4_K_M",
+    "Strart model RAM": 849.6875,
+    "Strart model CPU": 0.0,
+    "RAM After load dataset": 849.703125,
+    "CPU After load dataset": 0.0,
+    "RAM Aftem load model": 849.703125,
+    "CPU After load model": 0.0,
+    "results": [
+        {
+            "model_name": "Qwen3.5-2B.Q4_K_M",
+            "method_name": "Context with KV Cache",
+            "Bert": {
+                "BERTScore_P": 

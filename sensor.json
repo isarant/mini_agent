@@ -1,0 +1,43 @@
+[
+    {
+        "Humidity": "30",
+        "Temperature": "+28",
+        "Windows_Status": "Closed",
+        "Watering_System": "Off"    
+    }
+,
+    {
+        "Humidity": "75",
+        "Temperature": "+25",
+        "Windows_Status": "Closed",
+        "Watering_System": "On"    
+    }
+,
+    {
+        "Humidity": "20",
+        "Temperature": "+60",
+        "Windows_Status": "Closed",
+        "Watering_System": "Off"    
+    }
+,
+    {
+        "Humidity": "30",
+        "Temperature": "+10",
+        "Windows_Status": "Closed",
+        "Watering_System": "Off"    
+    }
+,
+    {
+        "Humidity": "40",
+        "Temperature": "+40",
+        "Windows_Status": "Closed",
+        "Watering_System": "On"
+    }
+    ,
+    {
+        "Humidity": "75",
+        "Temperature": "+10",
+        "Windows_Status": "Opened",
+        "Watering_System": "On"
+    }
+]
