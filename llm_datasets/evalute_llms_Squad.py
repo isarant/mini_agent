@@ -18,7 +18,7 @@ from  cache_ram import *
 
 logging.basicConfig(level=logging.INFO, 
                     format='%(asctime)s - %(levelname)s - %(message)s',
-                    filename='/home/giannis/mini_agent/logs/create_cache_squad.log', filemode='w')
+                    filename='/home/giannis/mini_agent/logs/evalute_llms_Squad.log', filemode='w')
 logger = logging.getLogger(__name__)
 
 def system_metrics():

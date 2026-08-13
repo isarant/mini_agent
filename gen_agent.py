@@ -26,7 +26,8 @@ class Gen_Agent():
                                      tmp_dir='tmp_cache',
                                      aging_factor=1e-3,
                                      cleanup_on_delete=True,
-                                     use_dual_level_cache=False)    
+                                     use_dual_level_cache=False,
+                                     logger = logger)    
 
     def __generate(self, max_tokens=512, temp=0.0) -> str:
         try:

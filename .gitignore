@@ -8,11 +8,7 @@ logs
 old_del
 tmp_cache
 todel
-3ecc47921f802f786ab0668393fb19f0_Llama-3.2-3B-Instruct-Q4_K_M_kv_cache.pkl
-3ecc47921f802f786ab0668393fb19f0_Llama-3.2-3B-Instruct-Q4_K_M_kv_cache.txt
-3ecc47921f802f786ab0668393fb19f0_Qwen3.5-2B.Q4_K_M_kv_cache.pkl
-3ecc47921f802f786ab0668393fb19f0_Qwen3.5-2B.Q4_K_M_kv_cache.txt
-llama-3.2-1b-instruct-q4_0.gguf
-Llama-3.2-3B-Instruct-Q4_0_4_8.gguf
-Llama-3.2-3B-Instruct-Q4_K_M.gguf
-Qwen3.5-2B.Q4_K_M.gguf
+cache
+models
+app.log
+

@@ -28,6 +28,7 @@ class Llama3_syntax():
     # ── LLaMA-3 helpers ──────────────────────
     def __init__(self, logger: logging.Logger):
         self.logger = logger
+   
     def system_block(self, system_prompt: str) -> str:
         results = (
             "<|begin_of_text|>"
@@ -80,7 +81,8 @@ class Llama3_syntax():
         for tool_result in results:
             ret_results.append("<|start_header_id|>tool<|end_header_id|>\n\n")
             #ret_results.append(f"tool id : {tool_result.get("id", "")}\n")
-            ret_results.append(f"{tool_result.get('result', '')}\n")
+            ret_results.append(f"Tool name: {tool_result.get('tool_name', '')}\n")
+            ret_results.append(f"Tool response: {tool_result.get('result', '')}\n")
         ret_results.append("<|eot_id|>\n")
         ret_results.append("<|start_header_id|>assistant<|end_header_id|>\n\n")
         self.logger.info(f"{ret_results}")
@@ -148,7 +150,9 @@ class Qwen35_syntax():
         for tool_result in results:
             #ret_results.append(f"<tool_response id={tool_result.get('id', '')}>\n")
             ret_results.append(f"<tool_response>\n")
-            ret_results.append(f"{tool_result.get('result', '')}")
+            #ret_results.append(f"{tool_result.get('result', '')}")
+            ret_results.append(f"Tool name: {tool_result.get('tool_name', '')}\n")
+            ret_results.append(f"Tool response: {tool_result.get('result', '')}\n")
             ret_results.append("\n</tool_response>")
         ret_results.append("<|im_end|>\n")
         ret_results.append("<|im_start|>assistant\n")
@@ -190,9 +194,13 @@ class ChatML():
         rather than silently getting garbled output.
         """
         name = model_name.lower()
-        if "llama-3" in name or "llama3" in name:
+        if "llama-3" in name.lower() or "llama3" in name.lower():
             return "llama3"
-        if "qwen3.5" in name or "qwen35" in name:
+        if "tinyllama" in name.lower() :
+            return "llama3"
+        if "qwen3.5" in name.lower() or "qwen35" in name.lower():
+            return "qwen35"
+        if "qwen3" in name.lower() :
             return "qwen35"
         raise ValueError(
             f"Unknown model family for '{model_name}'. "
@@ -208,7 +216,6 @@ class ChatML():
     def format_user_block(self,content: str, model: str) -> str:
         """Wrap a user turn and open the assistant reply for *model*."""
         return self.__class_syntax__.user_block(content)
-
 
     def format_assistant_block(self,content: str, model: str) -> str:
         """Close a completed assistant turn and open the next one for *model*."""
