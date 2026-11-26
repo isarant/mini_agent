@@ -7,11 +7,11 @@ import re
 import json
 from datetime import datetime as dt
 import logging
-from chatml import ChatML
-from cache_ram import *
+from custom_agent.chatml import ChatML
+from custom_agent.cache_ram import *
 import hashlib
-import system_prompt
-from tools import *
+import custom_agent.system_prompt as system_prompt
+from custom_agent.tools import *
 sum_token=0
 
 class Gen_Agent():

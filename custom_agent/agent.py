@@ -129,26 +129,35 @@ class Agent():
         return response
     
                 
-    def run_agent(self, cache_kv : any, query: str, max_steps: int = 5) -> str:
+    def run_agent(self,query: str, cache_kv : any = None, system_prompt :str = None, max_token :int = 200,max_steps: int = 5) -> str:
         global sum_token 
         sum_token = 0
         query = query.strip()
         
         self.llm.reset()
-        self.llm.load_state(cache_kv)
+        if cache_kv :
+            self.llm.load_state(cache_kv)
+        else:
+            if system_prompt:
+                start = dt.now()
+                chat_str = self.chat_ml.format_system_block(system_prompt, self.model_name)
+                self.messages.append(chat_str) 
+                self.llm.eval(self.__tokenize_block( chat_str))
+                self.logger.info(f"System Prompt Evaluate {dt.now() - start}")
+                
         
         start = dt.now()
         query = query.strip()
         chat_str = self.chat_ml.format_user_block(query, self.model_name)
         self.messages.append(chat_str) 
         self.llm.eval(self.__tokenize_block( chat_str))
-        self.logger.info(f"  llm.eval {query}  {dt.now() - start}")
+        self.logger.info(f"Cache_KV evaluate {dt.now() - start}")
 
         for step in range(max_steps):
             self.logger.info(f"\n[Step {step + 1}] Generating...")
            
             start_response_time = dt.now()
-            response = self.__generate(max_tokens=700, temp=0.0)
+            response = self.__generate(max_tokens=max_token, temp=0.0)
             self.logger.info(f"[Step {step + 1}] Generated response: {response} Time {dt.now() - start_response_time}")
             self.messages.append(response)
 
@@ -157,37 +166,46 @@ class Agent():
             tools=parsed_list[1]
             answer=parsed_list[2]
             if len(tools) > 0:
-                
-                tools_results=[]
-                for tool in tools:
-                    try:     
-                        tools_json = json.loads(tool)
-                        tool_id = tools_json.get("id","")
-                        tool_name = tools_json.get("name","")
-                        args = tools_json.get("args", {})
-                    except Exception as e:
-                        self.logger.error(f"JSON Tool Error {e}")
-                        if not "<tool_call>" in tool:
-                             tool="<tool_call>"+tool
-                        if not "</tool_call>" in tool:
-                            tool=tool+"</tool_call>"
-                        root = ET.fromstring(tool)
-                        tool_id="" if root.findtext("id") is None else root.findtext("id")
-                        tool_name = root.findtext("name")
-                        args = {} if root.findtext("parameters") is None else root.findtext("parameters")
-                    if len(tool_name)>0 and tool_name is not None:
-                        tools_results.append (
-                                    {'id': tool_id, 
-                                        'tool_name': tool_name,
-                                        'result': self.__execute_tool(tool_name, args)}
-                                    )    
-                for t in tools_results:
-                    self.logger.info(f"[Tool] : {t["tool_name"]} {t["result"]}")     
-                                    
-                chat_str = self.chat_ml.format_tools_results_block(tools_results, self.model_name)
-                self.messages.append(chat_str)
-                self.llm.eval(self.__tokenize_block( chat_str))
-                      
+                try:
+                    tools_results=[]
+                    for tool in tools:
+                        try:     
+                            tools_json = json.loads(tool)
+                            tool_id = tools_json.get("id","")
+                            tool_name = tools_json.get("name","")
+                            args = tools_json.get("args", {})
+                        except Exception as e:
+                            self.logger.error(f"JSON Tool Error {e}")
+                            if not "<tool_call>" in tool:
+                                tool="<tool_call>"+tool
+                            if not "</tool_call>" in tool:
+                                tool=tool+"</tool_call>"
+                            root = ET.fromstring(tool)
+                            tool_id="" if root.findtext("id") is None else root.findtext("id")
+                            tool_name = root.findtext("name")
+                            args = {} if root.findtext("parameters") is None else root.findtext("parameters")
+                        if len(tool_name)>0 and tool_name is not None:
+                            tools_results.append (
+                                        {'id': tool_id, 
+                                            'tool_name': tool_name,
+                                            'result': self.__execute_tool(tool_name, args)}
+                                        )    
+                    for t in tools_results:
+                        self.logger.info(f"[Tool] : {t["tool_name"]} {t["result"]}")     
+                                        
+                    chat_str = self.chat_ml.format_tools_results_block(tools_results, self.model_name)
+                    self.messages.append(chat_str)
+                    self.llm.eval(self.__tokenize_block( chat_str))
+                except Exception as e:
+                    self.logger.error(f"Error {e}")   
+                    tools_results.append ({
+                                        'id': '', 
+                                        'tool_name': "No tools",
+                                        'result': f"Tools Error No Response from Tools Errro:{e}"
+                                        }) 
+                    chat_str = self.chat_ml.format_tools_results_block(tools_results, self.model_name)
+                    self.messages.append(chat_str)
+                    self.llm.eval(self.__tokenize_block( chat_str))   
                 
             elif len(answer)>0:
                 return f"{answer}" 

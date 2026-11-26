@@ -1,0 +1,5 @@
+llama-cpp-python
+smolagents
+arize-phoenix 
+arize-phoenix-otel 
+openinference-instrumentation-smolagents

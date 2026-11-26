@@ -12,9 +12,9 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if REPO_ROOT not in sys.path:
     sys.path.append(REPO_ROOT)
 
-from gen_agent import *
-from chatml import ChatML
-from  cache_ram import *
+from custom_agent.gen_agent import *
+from custom_agent.chatml import ChatML
+from  custom_agent.cache_ram import *
 
 logging.basicConfig(level=logging.INFO, 
                     format='%(asctime)s - %(levelname)s - %(message)s',

@@ -76,7 +76,7 @@ class Llama3_syntax():
         return results
     
     
-    def tools_results_block(self, results: list) -> str:
+    def tools_results_block(self, results: list) -> list:
         ret_results = []
         for tool_result in results:
             ret_results.append("<|start_header_id|>tool<|end_header_id|>\n\n")
@@ -131,7 +131,7 @@ class Qwen35_syntax():
         # Qwen-3.5's template wraps tool results inside a user turn using
         # <tool_response> tags (matching its native multi-step tool format).
         results = (
-            "<|im_start|>user\n"
+           "<|im_start|>user\n"
             "<tool_response>\n"
             f"{result}"
             "\n</tool_response>"
@@ -143,10 +143,11 @@ class Qwen35_syntax():
         self.logger.info(f"{results}")
         return results
      
-    def tool_results_blocks(self, results: list) -> str:
+    def tools_results_block(self, results: list) -> list:
         # Qwen-3.5's template wraps tool results inside a user turn using
         # <tool_response> tags (matching its native multi-step tool format).
         ret_results = ["<|im_start|>user\n"]
+        #ret_results =[]
         for tool_result in results:
             #ret_results.append(f"<tool_response id={tool_result.get('id', '')}>\n")
             ret_results.append(f"<tool_response>\n")

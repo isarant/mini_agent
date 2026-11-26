@@ -10,5 +10,10 @@ tmp_cache
 todel
 cache
 models
+custom_agent/__pycache__
+llama_utils/__pycache__
+smolagent_agent/__pycache__
 app.log
-
+custom_agent/app.log
+smolagent_agent/app.log
+*.pkl

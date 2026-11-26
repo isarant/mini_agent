@@ -19,12 +19,12 @@ logger = logging.getLogger(__name__)
 
 def main():
     # ── Pick your model here ──────────────
-    # model_name = "Qwen3.5-2B.Q4_K_M"
+    model_name = "Qwen3.5-2B.Q4_K_M"
     # model_name = "Llama-3.2-3B-Instruct-Q4_K_M"
     # model_name = "llama-3.2-1b-instruct-q4_0" 
     # model_name = "tinyllama-1.1b-chat-v1.0.Q4_K_M"
     # model_name = "Qwen3-0.6B-Q4_K_M"
-    model_name = "Llama-3.2-1B-Instruct-Q4_K_M"
+    # model_name = "Llama-3.2-1B-Instruct-Q4_K_M"
     # ──────────────────────────────────────
 
     model_path = f"/home/giannis/mini_agent/models/{model_name}.gguf"
@@ -35,7 +35,7 @@ def main():
     start = dt.now()
     llm = Llama(
         model_path=model_path,
-        n_ctx=2048,
+        n_ctx=4096,
         n_batch=512,
         n_threads=os.cpu_count()-2,
         verbose=False,
@@ -109,15 +109,27 @@ def main():
             #query = f"Current Date and Time: {str_date_time} \nCurrent Garden Status: {json.dumps(garden_status)} \nUser Query: {query}"
         query = f"""Current Date and Time: {str_date_time}, 
         Query : {query},
-        info : Decide based on the Current Garden Status and the GARDEN MANAGEMENT RULES . Your answer must be sort no longer than 150 characters"""
+        info : Decide based on the Current Garden Status and the GARDEN MANAGEMENT RULES ."""
         #info : Decide based on the Current Garden Status and the GARDEN MANAGEMENT RULES what tools you should be used and the response answare you should give."""
         if chat_ml.family == "qwen35":
-                query = query + " Your <think> must be very sort , no more than 50 words"
+                query = query + " Your <think> must be very sort , no more than 20 words"
+                max_token = 700
+        else:
+                max_token =  200
                 
         query=query.strip()
         answer = agent.run_agent(cache_kv = dict_cache_kv["cache_kv_data"],
                                  query = query,
-                                 max_steps=8)
+                                 max_token = max_token,
+                                 max_steps = 8)
+        # with open("/home/giannis/mini_agent/cache/3ecc47921f802f786ab0668393fb19f0_Llama-3.2-1B-Instruct-Q4_K_M_kv_cache.txt","r")as f:
+        #     system_prompt=f.read()
+        # answer = agent.run_agent(cache_kv = None,
+        #                         system_prompt=system_prompt,
+        #                         query = query,
+        #                         max_token = max_token,
+        #                         max_steps=8)
+                
         logger.info("*"*30)
         logger.info(f"Final Answer: {answer}")
         logger.info(garden_status)
