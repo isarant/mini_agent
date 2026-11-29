@@ -78,13 +78,13 @@ class Custom_Create_Cache():
             if self.template == 'Chat':
                 system_context_str = f"""Context: {example["context"]}"""
                 if "Qwen" in self.model_name:
-                    system_context_str = f"{system_context_str} \n\n Think briefly — no more than 15 words — inside <think> tags before answering. "
+                    system_context_str = f"{system_context_str}. /no_think"
                 user_context_str=None
             else:
                 system_context_str=None
                 user_context_str = f"""Context: {example["context"]}"""
                 if "Qwen" in self.model_name:
-                    user_context_str = f"{user_context_str} \n\n Think briefly — no more than 15 words — inside <think> tags before answering. "
+                    user_context_str = f"{user_context_str}. /no_think"
 
 
             hash_code,cache_file,prompt = self.agent.create_kv_cache(system_context_str,user_context_str)
@@ -117,7 +117,7 @@ class Custom_Create_Cache():
 if __name__ == "__main__":
     
     model_name = "Qwen3.5-2B.Q4_K_M"
-    model_path = f"/home/giannis/mini_agent/{model_name}.gguf"
+    model_path = f"/home/giannis/mini_agent/models/{model_name}.gguf"
 
     cache_directory = f"/home/giannis/mini_agent/llm_datasets/cache_squad_{model_name}"
     if os.path.exists(cache_directory):
@@ -130,12 +130,12 @@ if __name__ == "__main__":
                             model_path=model_path, 
                             template='Chat',
                             max_tokens=4000,
-                            rec_num=4000)
+                            rec_num=2000)
     custom_rag.create_db()
     print("Done squad_Qwen3.5-2B.Q4_K_M")
     
     model_name = "Llama-3.2-3B-Instruct-Q4_K_M"
-    model_path = f"/home/giannis/mini_agent/{model_name}.gguf"
+    model_path = f"/home/giannis/mini_agent/models/{model_name}.gguf"
 
     cache_directory = f"/home/giannis/mini_agent/llm_datasets/cache_squad_{model_name}"
     if os.path.exists(cache_directory):
@@ -148,7 +148,7 @@ if __name__ == "__main__":
                             model_path=model_path, 
                             template='Chat',
                             max_tokens=4000,
-                            rec_num=4000)
+                            rec_num=2000)
     custom_rag.create_db()
     print("Done squad_collection_Llama-3.2-3B-Instruct-Q4_K_M")
     

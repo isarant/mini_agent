@@ -1,6 +1,9 @@
-
-from tools import *
 from datetime import datetime as dt
+# import sys
+# sys.path.append("../llm_datasets")
+# sys.path.append("llm_datasets")
+# sys.path.append("/home/giannis/mini_agent/llm_datasets")
+from custom_agent.tools import *
 
 def make_system_prompt( current_date: str) -> str:
     tools_desc = build_tools_description()

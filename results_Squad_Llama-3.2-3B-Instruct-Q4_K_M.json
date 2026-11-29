@@ -1,0 +1,69 @@
+{
+    "model_name": "Llama-3.2-3B-Instruct-Q4_K_M",
+    "Strart model RAM": 819.265625,
+    "Strart model CPU": 0.0,
+    "RAM After load dataset": 819.265625,
+    "CPU After load dataset": 0.0,
+    "RAM Aftem load model": 819.265625,
+    "CPU After load model": 0.0,
+    "results": [
+        {
+            "model_name": "Llama-3.2-3B-Instruct-Q4_K_M",
+            "method_name": "Context without KV Cache",
+            "Bert": {
+                "BERTScore_P": 0.9475810527801514,
+                "BERTScore_R": 0.9515172839164734,
+                "BERTScore_F1": 0.9495355486869812
+            },
+            "SQUaD": {
+                "EM": 0.6666666666666667,
+                "F1": 0.6666666666666667
+            },
+            "average": {
+                "start_cpu": 0.0,
+                "start_mem": 3946.765625,
+                "cpu_usage": 0.0,
+                "mem_usage": 3764.8802083333335,
+                "max_time_usage": 10.932782,
+                "time_usage": 10.766930333333333,
+                "time_rag": 0.0,
+                "time_load_file_cache": 0.0,
+                "time_load_cache": 0.0,
+                "max_time_invoke": 10.932771,
+                "time_invoke": 10.766920666666666,
+                "response_tokens": 3.0,
+                "prompt_tokens": 254.0,
+                "tokens_per_second": 0.27863094745884087
+            }
+        },
+        {
+            "model_name": "Llama-3.2-3B-Instruct-Q4_K_M",
+            "method_name": "Context with KV Cache",
+            "Bert": {
+                "BERTScore_P": 0.9475810527801514,
+                "BERTScore_R": 0.9515172839164734,
+                "BERTScore_F1": 0.9495355486869812
+            },
+            "SQUaD": {
+                "EM": 0.6666666666666667,
+                "F1": 0.6666666666666667
+            },
+            "average": {
+                "start_cpu": 0.0,
+                "start_mem": 3457.53125,
+                "cpu_usage": 0.0,
+                "mem_usage": 3466.8125,
+                "max_time_usage": 3.990836,
+                "time_usage": 3.3636243333333335,
+                "time_rag": 0.0,
+                "time_load_file_cache": 0.3246363333333333,
+                "time_load_cache": 0.24205100000000002,
+                "max_time_invoke": 3.990825,
+                "time_invoke": 3.3636133333333333,
+                "response_tokens": 3.0,
+                "prompt_tokens": 46.0,
+                "tokens_per_second": 0.8918950818229503
+            }
+        }
+    ]
+}

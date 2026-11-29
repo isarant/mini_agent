@@ -33,8 +33,9 @@ class DualLevelCache:
         self.tmp_dir : str = tmp_dir
         os.makedirs(self.tmp_dir, exist_ok=True)
         self.lock : threading.Lock = threading.Lock()
-        self.logger = logger if logger is not None else self.__print__
-        self.logger.info(f"Init DualLevelCache")
+        self.logger = logger 
+        if logger is not None :
+            self.logger.info(f"Init DualLevelCache")
         #self._load_existing_tmp_files()
     
         

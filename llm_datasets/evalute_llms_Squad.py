@@ -12,9 +12,10 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if REPO_ROOT not in sys.path:
     sys.path.append(REPO_ROOT)
 
-from custom_agent.gen_agent import *
+from custom_agent.gen_agent import Gen_Agent
 from custom_agent.chatml import ChatML
 from  custom_agent.cache_ram import *
+import datetime 
 
 logging.basicConfig(level=logging.INFO, 
                     format='%(asctime)s - %(levelname)s - %(message)s',
@@ -66,7 +67,7 @@ class Custom_Evaluate():
             self.dataset = None
         if self.model_path is not None and self.model_name is not None:
             self.llm=self.load_llm(self.model_path,self.max_tokens)
-            start = dt.now()
+            start = datetime.datetime.now()
             chat_ml =ChatML(self.model_name, logger)
             self.agent = Gen_Agent(llm=self.llm,
                                    model_name=self.model_name,
@@ -74,7 +75,7 @@ class Custom_Evaluate():
                                    chat_ml=chat_ml,
                                    logger=logger)
             self.llm.reset()
-            print(f"Model initialized in {dt.now() - start}")
+            print(f"Model initialized in {datetime.datetime.now() - start}")
             print(f"Initializing model: {self.model_name}  (family: {chat_ml.family})")
     
     def system_metrics(self):
@@ -151,7 +152,7 @@ class Custom_Evaluate():
 
             else:
                 if context:
-                    system_prompt = f"""Context: {example["System_context"]}"""
+                    system_prompt = f"""{example["System_context"]}"""
                     user_prompt = f"""Question: {example["question"]} . Answer in no more than 3 words. Write your answer in the following format: <answer> </answer>"""
                 else:
                     system_prompt = None
@@ -210,35 +211,39 @@ class Custom_Evaluate():
         return self.dataset,lls_results
 
 models=[
-    # {"model_name": "Llama-3.2-3B-Instruct-Q4_K_M",
-    #     "model_path": "/home/giannis/mini_agent/Llama-3.2-3B-Instruct-Q4_K_M.gguf",
-    #     "max_tokens": 4000,
-    #     "template": 'Chat',
-    #     "rec_num": 3,
-    #     "contype":[{"context":False,"kv_cache":False},
-    #             {"context":True,"kv_cache":False},
-    #             {"context":True,"kv_cache":True}],
-    #     "json_path":"/home/giannis/mini_agent/llm_datasets/cache_squad_Llama-3.2-3B-Instruct-Q4_K_M/Llama-3.2-3B-Instruct-Q4_K_M_kv_cache.json"
-    #     },
-    #   {"model_name": "Qwen3.5-2B.Q4_K_M",
-    #      "model_path": "/home/giannis/mini_agent/Qwen3.5-2B.Q4_K_M.gguf",
-    #      "max_tokens": 4000,
-    #      "template": 'Chat',
-    #      "rec_num": 3,
-    #      "contype":[{"context":False,"kv_cache":False},
-    #                 {"context":True,"kv_cache":False},
-    #                 {"context":True,"kv_cache":True}],
-    #      "json_path":"/home/giannis/mini_agent/llm_datasets/cache_squad_Qwen3.5-2B.Q4_K_M/Qwen3.5-2B.Q4_K_M_kv_cache.json"
-    #      },
+       {"model_name": "Llama-3.2-3B-Instruct-Q4_K_M",
+        "model_path": "/home/giannis/mini_agent/models/Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+        "max_tokens": 4000,
+        "template": 'Chat',
+        "rec_num": 2000,
+        "contype":[
+                    {"context":False,"kv_cache":False},
+                    {"context":True,"kv_cache":False},
+                    {"context":True,"kv_cache":True}
+		],
+        "json_path":"/home/giannis/mini_agent/llm_datasets/cache_squad_Llama-3.2-3B-Instruct-Q4_K_M/Llama-3.2-3B-Instruct-Q4_K_M_kv_cache.json"
+       },
+       {"model_name": "Qwen3.5-2B.Q4_K_M",
+        "model_path": "/home/giannis/mini_agent/models/Qwen3.5-2B.Q4_K_M.gguf",
+        "max_tokens": 4000,
+        "template": 'Chat',
+        "rec_num": 2000,
+        "contype":[
+                    {"context":False,"kv_cache":False},
+                    {"context":True,"kv_cache":False},
+                    {"context":True,"kv_cache":True}
+	          ],
+        "json_path":"/home/giannis/mini_agent/llm_datasets/cache_squad_Qwen3.5-2B.Q4_K_M/Qwen3.5-2B.Q4_K_M_kv_cache.json"
+       },
       
-      {"model_name": "Qwen3.5-2B.Q4_K_M",
-             "model_path": "/home/giannis/mini_agent/Qwen3.5-2B.Q4_K_M.gguf",
-             "max_tokens": 4000,
-             "template": 'Chat',
-             "rec_num": 10,
-             "contype":[{"context":True,"kv_cache":True}],
-             "json_path":"/home/giannis/mini_agent/llm_datasets/cache_squad_Qwen3.5-2B.Q4_K_M/Qwen3.5-2B.Q4_K_M_kv_cache.json"
-             },
+    #   {"model_name": "Qwen3.5-2B.Q4_K_M",
+    #          "model_path": "/home/giannis/mini_agent/models/Qwen3.5-2B.Q4_K_M.gguf",
+    #          "max_tokens": 4000,
+    #          "template": 'Chat',
+    #          "rec_num": 10,
+    #          "contype":[{"context":True,"kv_cache":True}],
+    #          "json_path":"/home/giannis/mini_agent/llm_datasets/cache_squad_Qwen3.5-2B.Q4_K_M/Qwen3.5-2B.Q4_K_M_kv_cache.json"
+    #          },
 ]
 if __name__ == "__main__":
     total_results = []

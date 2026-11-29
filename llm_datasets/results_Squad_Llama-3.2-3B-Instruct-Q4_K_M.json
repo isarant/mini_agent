@@ -1,0 +1,98 @@
+{
+    "model_name": "Llama-3.2-3B-Instruct-Q4_K_M",
+    "Strart model RAM": 778.078125,
+    "Strart model CPU": 0.0,
+    "RAM After load dataset": 778.078125,
+    "CPU After load dataset": 0.0,
+    "RAM Aftem load model": 778.078125,
+    "CPU After load model": 0.0,
+    "results": [
+        {
+            "model_name": "Llama-3.2-3B-Instruct-Q4_K_M",
+            "method_name": "No Context",
+            "Bert": {
+                "BERTScore_P": 0.8830379843711853,
+                "BERTScore_R": 0.88604736328125,
+                "BERTScore_F1": 0.8842195868492126
+            },
+            "SQUaD": {
+                "EM": 0.071,
+                "F1": 0.13890202754761583
+            },
+            "average": {
+                "start_cpu": 0.0,
+                "start_mem": 5131.03125,
+                "cpu_usage": 0.08,
+                "mem_usage": 5276.510640625,
+                "max_time_usage": 21.599054,
+                "time_usage": 2.7500767195,
+                "time_rag": 0.0,
+                "time_load_file_cache": 0.0,
+                "time_load_cache": 0.0,
+                "max_time_invoke": 21.599051,
+                "time_invoke": 2.750072501,
+                "response_tokens": 4.614,
+                "prompt_tokens": 48.3675,
+                "tokens_per_second": 1.6777713753523524
+            }
+        },
+        {
+            "model_name": "Llama-3.2-3B-Instruct-Q4_K_M",
+            "method_name": "Context without KV Cache",
+            "Bert": {
+                "BERTScore_P": 0.9351809024810791,
+                "BERTScore_R": 0.9469537734985352,
+                "BERTScore_F1": 0.9406350255012512
+            },
+            "SQUaD": {
+                "EM": 0.4065,
+                "F1": 0.6995146889058661
+            },
+            "average": {
+                "start_cpu": 0.0,
+                "start_mem": 5212.828125,
+                "cpu_usage": 0.035,
+                "mem_usage": 5279.1189609375,
+                "max_time_usage": 22.363448,
+                "time_usage": 9.499471165000001,
+                "time_rag": 0.0,
+                "time_load_file_cache": 0.0,
+                "time_load_cache": 0.0,
+                "max_time_invoke": 22.363441,
+                "time_invoke": 9.499466360500001,
+                "response_tokens": 3.5195,
+                "prompt_tokens": 228.6055,
+                "tokens_per_second": 0.37049430845869613
+            }
+        },
+        {
+            "model_name": "Llama-3.2-3B-Instruct-Q4_K_M",
+            "method_name": "Context with KV Cache",
+            "Bert": {
+                "BERTScore_P": 0.9339770078659058,
+                "BERTScore_R": 0.9482207298278809,
+                "BERTScore_F1": 0.9405919313430786
+            },
+            "SQUaD": {
+                "EM": 0.40850000000000003,
+                "F1": 0.7043030598486495
+            },
+            "average": {
+                "start_cpu": 0.0,
+                "start_mem": 5201.640625,
+                "cpu_usage": 0.07,
+                "mem_usage": 4560.93378125,
+                "max_time_usage": 7.590226,
+                "time_usage": 2.814150884,
+                "time_rag": 0.0,
+                "time_load_file_cache": 0.1206231245,
+                "time_load_cache": 0.1506519075,
+                "max_time_invoke": 7.590219,
+                "time_invoke": 2.814142253,
+                "response_tokens": 3.5945,
+                "prompt_tokens": 47.3675,
+                "tokens_per_second": 1.2772946967544332
+            }
+        }
+    ]
+}

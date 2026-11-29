@@ -1,14 +1,98 @@
 {
     "model_name": "Qwen3.5-2B.Q4_K_M",
-    "Strart model RAM": 849.6875,
+    "Strart model RAM": 854.265625,
     "Strart model CPU": 0.0,
-    "RAM After load dataset": 849.703125,
+    "RAM After load dataset": 854.296875,
     "CPU After load dataset": 0.0,
-    "RAM Aftem load model": 849.703125,
+    "RAM Aftem load model": 854.296875,
     "CPU After load model": 0.0,
     "results": [
         {
             "model_name": "Qwen3.5-2B.Q4_K_M",
+            "method_name": "No Context",
+            "Bert": {
+                "BERTScore_P": 0.9016634225845337,
+                "BERTScore_R": 0.9198909401893616,
+                "BERTScore_F1": 0.910652220249176
+            },
+            "SQUaD": {
+                "EM": 0.0,
+                "F1": 0.0
+            },
+            "average": {
+                "start_cpu": 0.0,
+                "start_mem": 3207.65625,
+                "cpu_usage": 0.0,
+                "mem_usage": 3137.1015625,
+                "max_time_usage": 11.236781,
+                "time_usage": 11.012856750000001,
+                "time_rag": 0.0,
+                "time_load_file_cache": 0.0,
+                "time_load_cache": 0.0,
+                "max_time_invoke": 11.236773,
+                "time_invoke": 11.012848,
+                "response_tokens": 73.75,
+                "prompt_tokens": 46.5,
+                "tokens_per_second": 6.696718360565254
+            }
+        },
+        {
+            "model_name": "Qwen3.5-2B.Q4_K_M",
+            "method_name": "Context without KV Cache",
+            "Bert": {
+                "BERTScore_P": 0.0,
+                "BERTScore_R": 0.0,
+                "BERTScore_F1": 0.0
+            },
+            "SQUaD": {
+                "EM": 0.75,
+                "F1": 0.75
+            },
+            "average": {
+                "start_cpu": 0.0,
+                "start_mem": 2797.671875,
+                "cpu_usage": 0.0,
+                "mem_usage": 2672.53125,
+                "max_time_usage": 142.84968,
+                "time_usage": 60.49889275,
+                "time_rag": 0.0,
+                "time_load_file_cache": 0.0,
+                "time_load_cache": 0.0,
+                "max_time_invoke": 142.849671,
+                "time_invoke": 60.4988845,
+                "response_tokens": 398.25,
+                "prompt_tokens": 284.0,
+                "tokens_per_second": 6.582765103581172
+            }
+        },
+        {
+            "model_name": "Qwen3.5-2B.Q4_K_M",
             "method_name": "Context with KV Cache",
             "Bert": {
-                "BERTScore_P": 
+                "BERTScore_P": 0.9606857299804688,
+                "BERTScore_R": 0.9636378884315491,
+                "BERTScore_F1": 0.9621515870094299
+            },
+            "SQUaD": {
+                "EM": 0.75,
+                "F1": 0.75
+            },
+            "average": {
+                "start_cpu": 10.0,
+                "start_mem": 2571.6875,
+                "cpu_usage": 0.0,
+                "mem_usage": 2643.5234375,
+                "max_time_usage": 114.753577,
+                "time_usage": 66.328344,
+                "time_rag": 0.0,
+                "time_load_file_cache": 0.4052755,
+                "time_load_cache": 0.16638675,
+                "max_time_invoke": 114.753564,
+                "time_invoke": 66.328332,
+                "response_tokens": 491.0,
+                "prompt_tokens": 45.5,
+                "tokens_per_second": 7.402566842314049
+            }
+        }
+    ]
+}
